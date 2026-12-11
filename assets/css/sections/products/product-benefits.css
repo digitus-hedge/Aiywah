@@ -1,0 +1,10 @@
+/* Products page — benefits section */
+.product-benefits-section{padding-top:88px;padding-bottom:94px}
+.benefits-heading{margin-bottom:38px}
+.benefits-heading>p{max-width:350px;line-height:1.75}
+.benefits-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:46px}
+.benefit-item{display:grid;grid-template-columns:48px 1fr;gap:18px;padding:26px 0;border-top:1px solid var(--line)}
+.benefit-index{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#f0f1ff;color:var(--accent-dark);font-size:.75rem;font-weight:850}
+.benefit-item h3{font-size:1.1rem;letter-spacing:-.025em;margin:2px 0 7px}
+.benefit-item p{max-width:420px;color:var(--muted);font-size:.92rem;line-height:1.7;margin:0}
+@media(max-width:760px){.product-benefits-section{padding-top:64px;padding-bottom:68px}.benefits-grid{grid-template-columns:1fr}.benefits-heading{margin-bottom:24px}.benefit-item{padding:21px 0}}

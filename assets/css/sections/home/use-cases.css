@@ -1,0 +1,186 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Poppins", Arial, sans-serif;
+  color: #777777;
+  background: #fff;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* ================= Built for every use case ================= */
+.use-section { padding-top: 90px; }
+
+.use-heading {
+  text-align: center;
+  font-size: clamp(32px, 2.94vw, 56px);
+  font-weight: 400;
+  line-height: 1.2;
+  margin-bottom: 100px;
+  color: #000000;
+}
+
+/* Extra scroll distance gives the section two deliberate scroll steps. */
+.use-scroll {
+  position: relative;
+  height: 220vh;
+  margin-bottom: 100px;
+}
+
+/*
+  Side spacing: the stage is 74.4% of the page width, centred, so the left
+  and right gaps are always equal (about 243px each on a 1902px screen).
+  Its height follows the width (1415 x 640), and every card is positioned
+  in % so the layout scales as one piece.
+*/
+.use-stage {
+  isolation: isolate;
+  position: relative;
+  width: 74.4%;
+  aspect-ratio: 1415 / 640;
+  margin: 0 auto;
+  position: sticky;
+  top: 18vh;
+}
+
+.use-mark,
+.use-wordmark {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  height: auto;
+  display: block;
+}
+
+.use-mark     { top: 5.6%;  width: 32.6%; }
+.use-wordmark { top: 74.2%; width: 29.7%; }
+
+.use-wordmark { transform: translateX(-50%); }
+
+/* ----- cards ----- */
+.use-card {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+  border-radius: 28px;
+  z-index: 2;
+}
+
+.use-card--grey  { background: #f4f4f4; }
+.use-card--white { background: #fff; border: 1px solid #dcdcdc; }
+
+.use-card h3 {
+  font-size: clamp(14px, .95vw, 18px);
+  font-weight: 500;
+  color: #000000;
+  font-family: "Poppins", Arial, sans-serif;
+}
+
+.use-card p {
+  font-size: clamp(12px, .79vw, 15px);
+  font-weight: 400;
+  color: #000000;
+  font-family: "Poppins", Arial, sans-serif;
+}
+
+/* positions: left / top / width / height (in % of the stage) */
+.use-a { left: 0;      top: 0;     width: 16.2%; height: 44.7%; }
+.use-b { left: 0;      top: 47.3%; width: 16.2%; height: 44.5%; }
+.use-c { left: 16.9%;  top: 47.3%; width: 16.2%; height: 44.5%; }
+
+.use-d { left: 68.4%;  top: 0;     width: 15.3%; height: 42%;   }
+.use-e { left: 84.6%;  top: 0;     width: 15.4%; height: 42%;   }
+.use-f { left: 84.6%;  top: 46.6%; width: 15.4%; height: 42.3%; }
+
+/* ================= Scroll-step animation =================
+   Initial state: logo + wordmark.
+   Middle scroll step: cards emerge and wordmark fades away.
+   Final scroll step: cards return and wordmark reappears. */
+.js .use-card {
+  opacity: 0;
+  transform: translate(var(--dx, 0px), var(--dy, 0px)) scale(.4);
+  transition:
+    transform 1.1s cubic-bezier(.22, 1, .36, 1) var(--delay, 0s),
+    opacity   .8s  ease-out                     var(--delay, 0s);
+  will-change: transform, opacity;
+}
+
+.js .use-stage.is-cards .use-card {
+  opacity: 1;
+  transform: none;
+}
+
+.js .use-wordmark {
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+.js .use-stage.is-cards .use-wordmark {
+  opacity: 0;
+  transform: translateX(-50%) translateY(18px);
+}
+
+.use-a { --delay: 0s;   }
+.use-b { --delay: .08s; }
+.use-c { --delay: .16s; }
+.use-d { --delay: .24s; }
+.use-e { --delay: .32s; }
+.use-f { --delay: .40s; }
+
+/* reduced motion: show the final state straight away */
+@media (prefers-reduced-motion: reduce) {
+  .js .use-card,
+  .js .use-wordmark { transition: none; }
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 1100px) {
+  .use-heading { margin-bottom: 60px; }
+
+  /* Keep a normal, readable layout on tablets/phones. */
+  .use-scroll { height: auto; margin-bottom: 70px; }
+  .use-stage {
+    position: static;
+    width: 92%;
+    aspect-ratio: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .use-mark,
+  .use-wordmark {
+    position: static;
+    transform: none;
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+  .use-mark { width: min(300px, 70%); }
+  .use-wordmark { width: min(270px, 62%); margin-bottom: 20px; }
+
+  .use-card {
+    position: static;
+    width: auto;
+    height: auto;
+    min-height: 150px;
+    padding: 24px 14px;
+  }
+  .use-card h3 { font-size: 18px; }
+  .use-card p  { font-size: 15px; }
+
+  .js .use-stage .use-card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .js .use-stage.is-cards .use-wordmark {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .use-section { padding-top: 60px; }
+}

@@ -1,0 +1,331 @@
+
+/* ================= Global ================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Poppins", Arial, sans-serif;
+  color: #777777;
+  background: #fff;
+}
+
+ul {
+  list-style: none;
+}
+
+/* ================= Trusted by ================= */
+
+.ev-trusted {
+  width: 100%;
+  padding: 12px 0 100px;
+  text-align: center;
+}
+
+.ev-trusted-title {
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  margin-bottom: 40px;
+  color:#000
+}
+
+
+.ev-marquee {
+  width: calc(100% - 326px);
+  height: 98px;
+  margin-left: 164px;
+  margin-right: 162px;
+  overflow: hidden;
+
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 8%,
+    #000 92%,
+    transparent 100%
+  );
+
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 8%,
+    #000 92%,
+    transparent 100%
+  );
+}
+
+.ev-track {
+  display: flex;
+  width: max-content;
+  animation: ev-scroll var(--ev-duration, 25s) linear infinite;
+}
+
+.ev-marquee:hover .ev-track {
+  animation-play-state: paused;
+}
+
+.ev-logos {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.ev-logos li {
+  padding: 0 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ev-logos img {
+  height: 56px;
+  width: auto;
+  max-width: none;
+  display: block;
+}
+
+@keyframes ev-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ================= Features ================= */
+
+.ev-features {
+  width: calc(100% - 168px);
+  max-width: none;
+  margin-left: 84px;
+  margin-right: 84px;
+  padding: 0 0 100px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 60px;
+  align-items: center;
+}
+
+/* Left content */
+
+.ev-left {
+  min-width: 0;
+}
+
+.ev-left h2 {
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 50px;
+  font-weight: 400;
+  line-height: 1.2;
+  margin-bottom: 26px;
+  margin-top: -8px;
+  color: #000000;
+}
+
+.ev-left p {
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.75;
+  max-width: 600px;
+  color:#000;
+}
+
+.ev-left strong {
+  font-weight: 600;
+}
+
+/* Right feature grid */
+
+.ev-grid {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 48px;
+  row-gap: 34px;
+}
+
+.ev-item {
+  min-width: 0;
+}
+
+.ev-icon {
+  width: 26px;
+  height: 26px;
+  color: #1fb0d6;
+  margin-bottom: 22px;
+  margin-top: 8px;
+}
+
+.ev-item h4 {
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  margin-bottom: 18px;
+  color: #000000;
+}
+
+.ev-item p {
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.38;
+  color: #000000;
+
+}
+
+/* ================= Scroll Reveal ================= */
+
+.js .ev-left,
+.js .ev-item {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+
+.js .ev-item:nth-child(2) {
+  transition-delay: 0.12s;
+}
+
+.js .ev-item:nth-child(3) {
+  transition-delay: 0.24s;
+}
+
+.js .ev-item:nth-child(4) {
+  transition-delay: 0.36s;
+}
+
+.js .ev-left.is-visible,
+.js .ev-item.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ================= Tablet ================= */
+
+@media (max-width: 1100px) {
+  .ev-trusted {
+    padding-bottom: 70px;
+  }
+
+  .ev-marquee {
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+    padding: 0 24px;
+  }
+
+  .ev-logos li {
+    padding: 0 32px;
+  }
+
+  .ev-features {
+    width: auto;
+    margin-left: 35px;
+    margin-right: 35px;
+    padding: 0 0 80px;
+
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .ev-left h2 {
+    font-size: 44px;
+    line-height: 1.3;
+  }
+
+  .ev-left p {
+    max-width: 700px;
+  }
+
+  .ev-grid {
+    column-gap: 40px;
+    row-gap: 35px;
+  }
+}
+
+/* ================= Mobile ================= */
+
+@media (max-width: 640px) {
+  .ev-trusted {
+    padding: 20px 0 55px;
+  }
+
+  .ev-trusted-title {
+    font-size: 18px;
+    margin-bottom: 25px;
+  }
+
+  .ev-marquee {
+    height: 75px;
+    padding: 0 12px;
+  }
+
+  .ev-logos li {
+    padding: 0 24px;
+  }
+
+  .ev-logos img {
+    height: 40px;
+  }
+
+  .ev-features {
+    margin-left: 22px;
+    margin-right: 22px;
+    padding-bottom: 65px;
+    gap: 35px;
+  }
+
+  .ev-left h2 {
+    font-size: clamp(32px, 8vw, 38px);
+    line-height: 1.25;
+    margin-bottom: 20px;
+  }
+
+  .ev-left p {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  .ev-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .ev-icon {
+    margin-bottom: 14px;
+  }
+
+  .ev-item h4 {
+    margin-bottom: 10px;
+  }
+
+.ev-item p {
+  font-size: 15.5px;
+  line-height: 1.7;
+  display: -webkit-box;
+}
+}
+
+/* ================= Reduced Motion ================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .ev-track {
+    animation: none;
+  }
+
+  .js .ev-left,
+  .js .ev-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

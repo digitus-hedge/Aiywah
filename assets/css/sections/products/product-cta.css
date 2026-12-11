@@ -1,0 +1,92 @@
+/* ===== "Ready to find the right tools for your team?" section ===== */
+.find-tools,
+.find-tools * { box-sizing: border-box; }
+
+.find-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 48.67%;  /* images block = 802px of 1648px */
+  align-items: start;
+  font-family: "Poppins", sans-serif;
+  color: #000;
+  background: #f3f4f5;
+  width: 100%;
+  /* 135px left / 134px right on a 1917px screen = 7.04%; section is 460px tall */
+  padding: 52px 7.04% 60px;
+}
+
+/* ---------- text side ---------- */
+.find-tools-text { padding-top: 3px; }
+
+.find-tools-text h2 {
+  margin: 0;
+  max-width: 780px; 
+  font-family:"Poppins", sans-serif;         /* wraps after "right", like the screenshot */
+  font-size: 48px;
+  line-height: 1.2;          /* 74px line pitch */
+  font-weight: 400;
+  letter-spacing: 0;
+  color: #000;
+}
+.find-tools-text p {
+  margin: 30px 0 0;
+  max-width: 500px; 
+  font-family:"Poppins", sans-serif;         /* wraps after "more" */
+  font-size: 18px;
+  line-height: 30px;
+  font-weight: 400;
+  color: #000;
+}
+
+/* ---------- buttons ---------- */
+.find-tools-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+.ft-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 25px;
+  border-radius: 999px;
+  font-family: "Poppins", sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: transform .2s, box-shadow .2s, background .2s;
+}
+.ft-btn-primary { background: #00A5D8; color:#fff; }
+.ft-btn-light   { background: #fff;    color: #000; padding: 0 26px; }
+.ft-btn:hover   { background: linear-gradient(135deg, #5286e8 0%, #5eaee8 50%, #4ba8e2 100%); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(80, 191, 246, 0.12); }
+.ft-btn-light:hover { background: linear-gradient(135deg, #00d0ff 0%, #333 50%, #575757 100%); color: #fff; transform: translateY(-4px) scale(1.02); box-shadow: 0 18px 40px rgba(0,0,0,.18); }
+/* ---------- image side: two 389 x 348 cards, 24px apart ---------- */
+.find-tools-media {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.find-tools-media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 389 / 348;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1100px) {
+  .find-tools { grid-template-columns: 1fr; row-gap: 40px; padding: 48px 5% 56px; }
+  .find-tools-text h2 { font-size: 48px; }
+  .find-tools-text p  { font-size: 20px; }
+}
+@media (max-width: 640px) {
+  .find-tools-text h2 { font-size: 34px; line-height: 1.25; }
+  .find-tools-text p  { font-size: 17px; line-height: 1.6; margin-top: 20px; }
+  .find-tools-actions { flex-wrap: wrap; margin-top: 28px; }
+  .ft-btn { height: 48px; font-size: 16px; }
+  .find-tools-media { gap: 12px; }
+  .find-tools-media img { border-radius: 14px; }
+}

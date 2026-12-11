@@ -1,0 +1,188 @@
+/* Page-level reset for the home page.
+   IMPORTANT: wrapped in :where() so it has ZERO specificity. The old version
+   (`body.home-page *`) out-ranked every single-class rule on the page
+   (.hero, .product-suite, .why-card ...) and wiped all their padding/margins,
+   and `body.home-page a { color: inherit }` overrode every button colour. */
+:where(body.home-page) :where(*) { box-sizing: border-box; margin: 0; padding: 0; }
+:where(body.home-page) {
+  font-family: "Poppins", Arial, sans-serif;
+  background: #fff;
+  color: #000000;
+}
+:where(body.home-page) :where(a) { text-decoration: none; color: inherit; }
+:where(body.home-page) :where(ul) { list-style: none; }
+
+/* Footer component reset — applies wherever the footer is used */
+.ft,
+.ft * { box-sizing: border-box; margin: 0; padding: 0; }
+.ft a { text-decoration: none; color: inherit; }
+.ft ul { list-style: none; }
+
+/* ================= Footer ================= */
+.ft {
+  border-top: 1px solid #e6e6e6;
+  padding: 45px 0 14px;
+  font-family: "Poppins", Arial, sans-serif;
+}
+
+/*
+  Side spacing: 86% of the page width (max 1651px), centred.
+  On a 1920px screen that is exactly 134-135px on the left and on the right,
+  and the bottom divider line spans the same width.
+*/
+.ft-inner {
+  width: 86%;
+  max-width: 1651px;
+  margin: 0 auto;
+}
+
+.ft-grid {
+  display: grid;
+  grid-template-columns: 513fr 280fr 296fr 292fr 270fr;   /* brand | products | resources | company | newsletter */
+  align-items: start;
+  column-gap: 14px;
+}
+
+/* ----- brand column ----- */
+.ft-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 20px;
+  font-weight: 400;
+  color: #777777;
+  line-height: 2;
+  margin-bottom: 26px;
+  margin-top: 20px;
+}
+
+.ft-logo img {
+  display: block;
+  width: 100px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.ft-brand p {
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 25px;
+  color: #959595;
+  max-width: 340px;
+  margin-top: 20px;
+}
+
+.ft-social {
+  display: flex;
+  gap: 4px;
+  margin-top: 104px;
+}
+
+.ft-social a { display: block; width: 30px; height: 30px; transition: opacity .2s; }
+.ft-social a:hover { opacity: .75; }
+.ft-social svg { display: block; width: 100%; height: 100%; }
+
+/* ----- link columns ----- */
+.ft-col h4 {
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  color: #525050;
+  line-height: 32px;
+  margin-bottom: 28px;
+}
+
+.ft-col li { min-height: 44px; }
+
+.ft-col li a {
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 300;
+  color: #959595;
+  transition: color .2s;
+}
+
+.ft-col li a:hover { color: #0aa3d9; }
+
+/* ----- newsletter ----- */
+.ft-news { padding-left: 0; }
+.ft-news h4 { margin-bottom: 24px; }
+
+.ft-news p {
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 26px;
+  color: #959595;
+  max-width: 260px;
+  margin-bottom: 16px;
+}
+
+.ft-form {
+  display: flex;
+  width: 242px;
+  max-width: 100%;
+  height: 48px;
+  border: 1px solid #cfcfcf;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.ft-form input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  padding: 0 12px;
+  font-family: inherit;
+  font-size: 13px;
+  color: #959595;
+  background: #fff;
+}
+
+.ft-form input::placeholder { color: #959595; }
+
+.ft-form:focus-within { border-color: #0aa3d9; }
+
+.ft-form button {
+  width: 74px;
+  border: 0;
+  background: #0aa3d9;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background .2s;
+}
+
+.ft-form button:hover { background: #0889b8; box-shadow: 0 4px 14px rgba(10, 163, 217, 0.4); }
+
+/* ----- bottom bar ----- */
+.ft-bottom {
+  margin-top: 13px;
+  padding-top: 13px;
+  border-top: 1px solid #dcdcdc;
+  text-align: center;
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 300;
+  color: #959595;
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 1100px) {
+  .ft { padding-top: 60px; }
+  .ft-inner { width: 92%; }
+  .ft-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 30px;
+  }
+  .ft-brand { grid-column: 1 / -1; }
+  .ft-social { margin-top: 28px; }
+}
+
+@media (max-width: 560px) {
+  .ft-grid { grid-template-columns: 1fr; }
+
+  .ft-form { width: 100%; }
+}

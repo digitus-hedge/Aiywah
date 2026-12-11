@@ -1,0 +1,16 @@
+/* Compatibility entry point. New pages should link base.css plus their section stylesheets. */
+@import url("./base.css");
+@import url("./sections/home/hero.css");
+@import url("./sections/home/intro.css");
+@import url("./sections/home/services-preview.css");
+@import url("./sections/home/cta.css");
+@import url("./sections/about/page-hero.css");
+@import url("./sections/about/story.css");
+@import url("./sections/services/page-hero.css");
+@import url("./sections/services/service-cards.css");
+@import url("./sections/projects/page-hero.css");
+@import url("./sections/projects/project-grid.css");
+@import url("./sections/contact/page-hero.css");
+@import url("./sections/contact/contact-details.css");
+@import url("./sections/privacy/page-hero.css");
+@import url("./sections/privacy/policy-content.css");
